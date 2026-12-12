@@ -16,6 +16,7 @@ import android.os.Vibrator;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -304,11 +305,46 @@ public class LockActivity extends Activity {
         hideError();
         entered.setLength(0);
         refreshDots();
-        new AlertDialog.Builder(this)
+        // Samsung One UI hides AlertDialog list items, so options are plain buttons.
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(4), dp(4), dp(4), dp(4));
+        AlertDialog dlg = new AlertDialog.Builder(this)
                 .setTitle(R.string.choose_action)
-                .setItems(R.array.unlock_options, (d, which) -> applyChoice(which))
+                .setView(box)
                 .setNegativeButton(R.string.cancel, null)
-                .show();
+                .create();
+        String[] opts = getResources().getStringArray(R.array.unlock_options);
+        for (int i = 0; i < opts.length; i++) {
+            final int which = i;
+            TextView b = makeOptionButton(opts[i]);
+            b.setOnClickListener(x -> {
+                dlg.dismiss();
+                applyChoice(which);
+            });
+            box.addView(b);
+        }
+        dlg.show();
+    }
+
+    private TextView makeOptionButton(String label) {
+        TextView b = new TextView(this);
+        b.setText(label);
+        b.setTextSize(14);
+        b.setTextColor(getColor(R.color.lock_text));
+        b.setBackgroundResource(R.drawable.bg_key);
+        b.setPadding(dp(14), dp(12), dp(14), dp(12));
+        b.setClickable(true);
+        b.setFocusable(true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(8);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
     }
 
     private void hideError() {

@@ -21,6 +21,7 @@ import android.widget.BaseAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -212,45 +213,66 @@ public class MainActivity extends Activity {
         } else {
             statusText.setText(R.string.status_off);
         }
-        btnEnable.setText(active ? R.string.btn_manage : R.string.btn_manage);
+        btnEnable.setText(R.string.btn_manage);
     }
 
     private void showAccessDialog() {
-        new AlertDialog.Builder(this)
+        // Samsung One UI hides AlertDialog list items, so options are plain buttons.
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(4), dp(4), dp(4), dp(4));
+        AlertDialog dlg = new AlertDialog.Builder(this)
                 .setTitle(R.string.access_title)
                 .setMessage(R.string.access_msg)
-                .setItems(new CharSequence[]{
-                        getString(R.string.access_usage),
-                        getString(R.string.access_overlay),
-                        getString(R.string.access_a11y),
-                        getString(R.string.access_battery)
-                }, (d, which) -> {
-                    switch (which) {
-                        case 0:
-                            try {
-                                startActivity(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS));
-                            } catch (Throwable ignored) {
-                            }
-                            break;
-                        case 1:
-                            try {
-                                startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                                        Uri.parse("package:" + getPackageName())));
-                            } catch (Throwable ignored) {
-                            }
-                            break;
-                        case 2:
-                            try {
-                                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-                            } catch (Throwable ignored) {
-                            }
-                            break;
-                        default:
-                            requestIgnoreBatteryOptimization();
-                    }
-                })
+                .setView(box)
                 .setNegativeButton(R.string.cancel, null)
-                .show();
+                .create();
+        String[] opts = {
+                getString(R.string.access_usage),
+                getString(R.string.access_overlay),
+                getString(R.string.access_a11y),
+                getString(R.string.access_battery)};
+        for (int i = 0; i < opts.length; i++) {
+            final int which = i;
+            TextView b = makeOptionButton(opts[i]);
+            b.setOnClickListener(x -> {
+                dlg.dismiss();
+                if (which == 0) openSettings(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS));
+                else if (which == 1) openSettings(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:" + getPackageName())));
+                else if (which == 2) openSettings(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+                else requestIgnoreBatteryOptimization();
+            });
+            box.addView(b);
+        }
+        dlg.show();
+    }
+
+    private void openSettings(Intent i) {
+        try {
+            startActivity(i);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private TextView makeOptionButton(String label) {
+        TextView b = new TextView(this);
+        b.setText(label);
+        b.setTextSize(14);
+        b.setTextColor(getColor(R.color.text));
+        b.setBackgroundResource(R.drawable.bg_search);
+        b.setPadding(dp(14), dp(12), dp(14), dp(12));
+        b.setClickable(true);
+        b.setFocusable(true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(8);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
     }
 
     private void requestIgnoreBatteryOptimization() {

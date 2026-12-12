@@ -19,7 +19,8 @@ public class SetupPinActivity extends Activity {
 
     private final StringBuilder entered = new StringBuilder();
     private TextView[] dots;
-    private TextView title, error, dotsRow;
+    private TextView title, error;
+    private View dotsRow;
     private int stage = STAGE_NEW;
     private String firstEntry;
 
