@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lock_bg">
+
+    <ScrollView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/bg_card"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/lock_locked_app"
+                    android:textColor="@color/lock_sub" android:textSize="12sp"/>
+
+                <ImageView
+                    android:id="@+id/app_icon"
+                    android:layout_width="72dp" android:layout_height="72dp"
+                    android:layout_marginTop="14dp"
+                    android:contentDescription="@string/app_label_unknown"/>
+
+                <TextView
+                    android:id="@+id/app_label"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:textColor="@color/lock_text" android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:maxLines="1" android:ellipsize="end"/>
+
+                <TextView
+                    android:id="@+id/prompt"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/lock_sub" android:textSize="13sp"/>
+
+                <TextView
+                    android:id="@+id/error"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/lock_error" android:textSize="13sp"
+                    android:visibility="gone"/>
+
+                <LinearLayout
+                    android:id="@+id/dots_row"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="18dp">
+                    <TextView android:id="@+id/dot0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+                    <TextView android:id="@+id/dot1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+                    <TextView android:id="@+id/dot2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+                    <TextView android:id="@+id/dot3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+                    <TextView android:id="@+id/dot4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+                    <TextView android:id="@+id/dot5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+                </LinearLayout>
+
+                <GridLayout
+                    android:id="@+id/keypad"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:columnCount="3"
+                    android:layout_marginTop="20dp">
+
+                    <TextView android:id="@+id/key1" style="@style/KeyButton" android:text="1"/>
+                    <TextView android:id="@+id/key2" style="@style/KeyButton" android:text="2"/>
+                    <TextView android:id="@+id/key3" style="@style/KeyButton" android:text="3"/>
+                    <TextView android:id="@+id/key4" style="@style/KeyButton" android:text="4"/>
+                    <TextView android:id="@+id/key5" style="@style/KeyButton" android:text="5"/>
+                    <TextView android:id="@+id/key6" style="@style/KeyButton" android:text="6"/>
+                    <TextView android:id="@+id/key7" style="@style/KeyButton" android:text="7"/>
+                    <TextView android:id="@+id/key8" style="@style/KeyButton" android:text="8"/>
+                    <TextView android:id="@+id/key9" style="@style/KeyButton" android:text="9"/>
+                    <ImageButton android:id="@+id/key_del" style="@style/KeyImageButton"
+                        android:src="@drawable/ic_backspace"
+                        android:contentDescription="@string/cancel"/>
+                    <TextView android:id="@+id/key0" style="@style/KeyButton" android:text="0"/>
+                    <ImageButton android:id="@+id/key_ok" style="@style/KeyImageButton"
+                        android:src="@drawable/ic_check"
+                        android:contentDescription="@string/ok"/>
+                </GridLayout>
+
+                <ImageView
+                    android:id="@+id/fp_btn"
+                    android:layout_width="58dp" android:layout_height="58dp"
+                    android:layout_marginTop="16dp"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_fp_ring"
+                    android:src="@drawable/ic_fingerprint"
+                    android:contentDescription="@string/lock_enter_fp"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/lockout_text"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textColor="@color/lock_error" android:textSize="13sp"
+                    android:gravity="center"
+                    android:visibility="gone"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

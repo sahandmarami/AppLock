@@ -1,0 +1,15 @@
+# build outputs
+build/
+out/
+*.idsig
+
+# signing material must never be public
+keystore/
+*.keystore
+*.jks
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+local.properties

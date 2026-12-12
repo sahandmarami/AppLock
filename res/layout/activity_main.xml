@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp" android:paddingEnd="16dp"
+        android:paddingTop="20dp" android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/text" android:textSize="22sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/subtitle_main"
+                android:textColor="@color/text_sub" android:textSize="13sp"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btn_lang_fa"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:background="@drawable/bg_search"
+            android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:paddingTop="7dp" android:paddingBottom="7dp"
+            android:text="فارسی" android:textSize="13sp"
+            android:textColor="@color/text"
+            android:clickable="true" android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/btn_lang_en"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:background="@drawable/bg_search"
+            android:layout_marginStart="8dp"
+            android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:paddingTop="7dp" android:paddingBottom="7dp"
+            android:text="EN" android:textSize="13sp"
+            android:textColor="@color/text"
+            android:clickable="true" android:focusable="true"/>
+
+        <ImageButton
+            android:id="@+id/btn_menu"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_more"
+            android:contentDescription="@string/menu_refresh"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_card"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp" android:layout_marginBottom="8dp"
+        android:padding="18dp">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <View
+                android:id="@+id/status_dot"
+                android:layout_width="10dp" android:layout_height="10dp"
+                android:background="@drawable/bg_dot_bad"/>
+            <TextView
+                android:id="@+id/status_text"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp" android:layout_marginEnd="8dp"
+                android:textColor="@color/text" android:textSize="14sp"/>
+            <TextView
+                android:id="@+id/btn_enable"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/bg_btn_accent"
+                android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:paddingTop="8dp" android:paddingBottom="8dp"
+                android:text="@string/btn_manage" android:textSize="13sp"
+                android:textColor="#FFFFFF"
+                android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/method_label"
+            android:textColor="@color/text_sub" android:textSize="13sp"/>
+
+        <RadioGroup
+            android:id="@+id/method_group"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="2dp">
+            <RadioButton
+                android:id="@+id/method_pin"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="42dp"
+                android:text="@string/method_pin_short" android:textSize="13sp"
+                android:textColor="@color/text"/>
+            <RadioButton
+                android:id="@+id/method_fp"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="42dp"
+                android:text="@string/method_fp_short" android:textSize="13sp"
+                android:textColor="@color/text"/>
+            <RadioButton
+                android:id="@+id/method_both"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:minHeight="42dp"
+                android:text="@string/method_both_short" android:textSize="13sp"
+                android:textColor="@color/text"/>
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btn_pin"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/btn_set_pin"/>
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/search"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:layout_marginTop="2dp" android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_search"
+        android:padding="14dp"
+        android:hint="@string/search_hint"
+        android:textColorHint="@color/text_sub"
+        android:textColor="@color/text"
+        android:inputType="text"
+        android:maxLines="1"
+        android:importantForAutofill="no"/>
+
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <ListView
+            android:id="@+id/list"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:divider="@null"
+            android:scrollbars="none"/>
+        <TextView
+            android:id="@+id/empty"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/empty_list"
+            android:textColor="@color/text_sub" android:textSize="14sp"
+            android:visibility="gone"/>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قفل برنامه‌ها</string>
+    <string name="a11y_label">سرویس قفل برنامه‌ها</string>
+    <string name="a11y_desc">برای کارکرد قفل برنامه‌ها لازم است. این سرویس فقط تشخیص می‌دهد کدام برنامه باز شده تا صفحه‌ی قفل نمایش داده شود؛ محتوای صفحه‌ها خوانده نمی‌شود.</string>
+
+    <string name="subtitle_main">برنامه‌ها را انتخاب کنید و برایشان قفل بگذارید</string>
+    <string name="status_on_both">فعال است (دسترسی‌پذیری + دسترسی به مصرف)</string>
+    <string name="status_on_usage">فعال است (دسترسی به مصرف داده)</string>
+    <string name="status_on_usage_warn">فعال است؛ برای اطمینان مجوز «نمایش روی برنامه‌های دیگر» را هم بدهید</string>
+    <string name="status_on_a11y">فعال است (سرویس دسترسی‌پذیری)</string>
+    <string name="status_off">غیرفعال است؛ برای شروع، دسترسی لازم را بدهید</string>
+    <string name="btn_manage">مدیریت دسترسی‌ها</string>
+
+    <string name="access_title">دسترسی لازم است</string>
+    <string name="access_msg">برای اینکه قفل بفهمد کدام برنامه باز شده، یکی از این روش‌ها لازم است. گزینه‌ی اول و دوم با هم ساده‌ترین و مطمئن‌ترین راه هستند.</string>
+    <string name="access_usage">گام ۱: دسترسی به مصرف داده</string>
+    <string name="access_overlay">گام ۲: نمایش روی برنامه‌های دیگر</string>
+    <string name="access_a11y">روش دیگر: سرویس دسترسی‌پذیری</string>
+    <string name="access_battery">جلوگیری از بسته‌شدن خودکار (بهینه‌سازی باتری)</string>
+
+    <string name="notif_channel">سرویس قفل برنامه‌ها</string>
+    <string name="notif_title">قفل برنامه‌ها فعال است</string>
+    <string name="notif_text">زیر نظر داشتن برنامه‌های قفل‌شده</string>
+
+    <string name="crash_title">خطای غیرمنتظره</string>
+    <string name="crash_msg">برنامه با خطا متوقف شد. اگر این صفحه دوباره ظاهر شد، متن زیر را برای سازنده بفرستید تا مشکل برطرف شود.</string>
+    <string name="crash_restart">شروع دوباره</string>
+    <string name="crash_close">بستن</string>
+
+    <string name="method_label">روش باز کردن قفل</string>
+    <string name="method_pin_short">رمز</string>
+    <string name="method_fp_short">اثر انگشت</string>
+    <string name="method_both_short">هر دو</string>
+    <string name="method_pin">رمز عددی</string>
+    <string name="method_fingerprint">اثر انگشت</string>
+    <string name="method_both">رمز عددی + اثر انگشت</string>
+    <string name="btn_set_pin">تنظیم رمز عددی</string>
+    <string name="btn_change_pin">تغییر رمز عددی</string>
+
+    <string name="search_hint">جستجو میان برنامه‌ها…</string>
+    <string name="menu_select_all">قفل همه‌ی برنامه‌ها</string>
+    <string name="menu_clear_all">برداشتن قفل همه</string>
+    <string name="menu_refresh">بازخوانی فهرست</string>
+    <string name="empty_list">برنامه‌ای یافت نشد</string>
+    <string name="row_locked">قفل</string>
+
+    <string name="dialog_need_pin_title">رمز عددی تنظیم نشده است</string>
+    <string name="dialog_need_pin_msg">برای این روش قفل ابتدا باید یک رمز عددی تنظیم کنید.</string>
+    <string name="btn_setup_pin_now">تنظیم رمز</string>
+    <string name="cancel">انصراف</string>
+    <string name="ok">تأیید</string>
+    <string name="pin_saved">رمز با موفقیت ذخیره شد</string>
+    <string name="toast_fp_required">اول باید اثر انگشت در تنظیمات گوشی ثبت شود</string>
+    <string name="toast_locked_all">همه‌ی برنامه‌ها قفل شدند</string>
+    <string name="toast_unlocked_all">قفل همه‌ی برنامه‌ها برداشته شد</string>
+
+    <string name="setup_verify_title">رمز فعلی را وارد کنید</string>
+    <string name="setup_new_title">رمز جدید را وارد کنید (۴ تا ۶ رقم)</string>
+    <string name="setup_confirm_title">رمز را دوباره وارد کنید</string>
+    <string name="setup_wrong_current">رمز فعلی اشتباه است</string>
+    <string name="setup_pin_mismatch">دو رمز یکسان نیستند؛ دوباره تلاش کنید</string>
+    <string name="setup_pin_short">رمز باید حداقل ۴ رقم باشد</string>
+    <string name="setup_cancel">لغو</string>
+
+    <string name="lock_locked_app">این برنامه قفل شده است</string>
+    <string name="lock_enter_pin">رمز عددی را وارد کنید</string>
+    <string name="lock_enter_fp">اثر انگشت خود را لمس کنید</string>
+    <string name="lock_enter_both">رمز را وارد کنید یا اثر انگشت بدهید</string>
+    <string name="lock_wrong_pin">رمز اشتباه است</string>
+    <string name="lock_fp_failed">اثر انگشت شناسایی نشد</string>
+    <string name="lock_fp_error">خطا در احراز هویت اثر انگشت</string>
+    <string name="lock_locked_out">تلاش‌های ناموفق زیاد است؛ %1$d ثانیه دیگر دوباره امتحان کنید</string>
+    <string name="bio_title">احراز هویت قفل برنامه</string>
+    <string name="bio_subtitle">برای باز کردن «%1$s» احراز هویت لازم است</string>
+    <string name="bio_cancel">انصراف</string>
+
+    <string name="choose_action">احراز هویت موفق بود؛ چه کاری انجام شود؟</string>
+    <string-array name="unlock_options">
+        <item>ورود به برنامه</item>
+        <item>ورود تا ۵ دقیقه</item>
+        <item>ورود تا ۳۰ دقیقه</item>
+        <item>ورود تا ۱ ساعت</item>
+        <item>ورود تا پایان امروز</item>
+        <item>حذف قفل این برنامه</item>
+    </string-array>
+    <string name="remove_confirm_title">حذف قفل</string>
+    <string name="remove_confirm_msg">قفل این برنامه برای همیشه برداشته شود؟</string>
+    <string name="lock_removed_toast">قفل این برنامه حذف شد</string>
+    <string name="app_label_unknown">برنامه</string>
+</resources>

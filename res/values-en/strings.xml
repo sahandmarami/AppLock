@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppLock</string>
+    <string name="a11y_label">App Lock service</string>
+    <string name="a11y_desc">Required for app locking. The service only detects which app has opened so the lock screen can be shown; it never reads screen content.</string>
+
+    <string name="subtitle_main">Pick apps and put a lock on them</string>
+    <string name="status_on_both">Active (accessibility + usage access)</string>
+    <string name="status_on_usage">Active (usage access)</string>
+    <string name="status_on_usage_warn">Active; also grant “Display over other apps” to be safe</string>
+    <string name="status_on_a11y">Active (accessibility service)</string>
+    <string name="status_off">Inactive; grant the needed access to start</string>
+    <string name="btn_manage">Manage access</string>
+
+    <string name="access_title">Access needed</string>
+    <string name="access_msg">The lock needs one of these methods to know which app opened. Steps 1 + 2 together are the simplest, most reliable way.</string>
+    <string name="access_usage">Step 1: Usage access</string>
+    <string name="access_overlay">Step 2: Display over other apps</string>
+    <string name="access_a11y">Alternative: accessibility service</string>
+    <string name="access_battery">Prevent auto-kill (battery optimization)</string>
+
+    <string name="notif_channel">App lock service</string>
+    <string name="notif_title">AppLock is active</string>
+    <string name="notif_text">Watching locked apps</string>
+
+    <string name="crash_title">Unexpected error</string>
+    <string name="crash_msg">The app stopped unexpectedly. If you see this screen again, send the text below to the developer so it can be fixed.</string>
+    <string name="crash_restart">Restart app</string>
+    <string name="crash_close">Close</string>
+
+    <string name="method_label">Unlock method</string>
+    <string name="method_pin_short">PIN</string>
+    <string name="method_fp_short">Fingerprint</string>
+    <string name="method_both_short">Both</string>
+    <string name="method_pin">Numeric PIN</string>
+    <string name="method_fingerprint">Fingerprint</string>
+    <string name="method_both">PIN + fingerprint</string>
+    <string name="btn_set_pin">Set numeric PIN</string>
+    <string name="btn_change_pin">Change numeric PIN</string>
+
+    <string name="search_hint">Search apps…</string>
+    <string name="menu_select_all">Lock all apps</string>
+    <string name="menu_clear_all">Unlock all apps</string>
+    <string name="menu_refresh">Refresh list</string>
+    <string name="empty_list">No apps found</string>
+    <string name="row_locked">Lock</string>
+
+    <string name="dialog_need_pin_title">No PIN is set yet</string>
+    <string name="dialog_need_pin_msg">For this lock method you must set a numeric PIN first.</string>
+    <string name="btn_setup_pin_now">Set PIN</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="pin_saved">PIN saved successfully</string>
+    <string name="toast_fp_required">Enroll a fingerprint in phone settings first</string>
+    <string name="toast_locked_all">All apps are locked</string>
+    <string name="toast_unlocked_all">Lock removed from all apps</string>
+
+    <string name="setup_verify_title">Enter your current PIN</string>
+    <string name="setup_new_title">Enter a new PIN (4 to 6 digits)</string>
+    <string name="setup_confirm_title">Enter the PIN again</string>
+    <string name="setup_wrong_current">Current PIN is wrong</string>
+    <string name="setup_pin_mismatch">The two PINs do not match; try again</string>
+    <string name="setup_pin_short">PIN must be at least 4 digits</string>
+    <string name="setup_cancel">Cancel</string>
+
+    <string name="lock_locked_app">This app is locked</string>
+    <string name="lock_enter_pin">Enter your numeric PIN</string>
+    <string name="lock_enter_fp">Touch the fingerprint sensor</string>
+    <string name="lock_enter_both">Enter PIN or use fingerprint</string>
+    <string name="lock_wrong_pin">Wrong PIN</string>
+    <string name="lock_fp_failed">Fingerprint not recognized</string>
+    <string name="lock_fp_error">Fingerprint authentication error</string>
+    <string name="lock_locked_out">Too many failed attempts; try again in %1$d seconds</string>
+    <string name="bio_title">App lock authentication</string>
+    <string name="bio_subtitle">Authentication is required to open “%1$s”</string>
+    <string name="bio_cancel">Cancel</string>
+
+    <string name="choose_action">Authentication succeeded; what should happen?</string>
+    <string-array name="unlock_options">
+        <item>Enter the app</item>
+        <item>Unlock for 5 minutes</item>
+        <item>Unlock for 30 minutes</item>
+        <item>Unlock for 1 hour</item>
+        <item>Unlock until end of today</item>
+        <item>Remove the lock from this app</item>
+    </string-array>
+    <string name="remove_confirm_title">Remove lock</string>
+    <string name="remove_confirm_msg">Remove the lock from this app permanently?</string>
+    <string name="lock_removed_toast">Lock removed from this app</string>
+    <string name="app_label_unknown">App</string>
+</resources>
