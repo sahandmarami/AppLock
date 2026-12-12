@@ -55,8 +55,42 @@ public class SetupPinActivity extends Activity {
         findViewById(R.id.btn_cancel).setOnClickListener(v -> finish());
 
         boolean change = "change".equals(getIntent() != null ? getIntent().getStringExtra(EXTRA_MODE) : null);
-        stage = change && LockStore.hasPin(this) ? STAGE_VERIFY : STAGE_NEW;
+        // Never ask the old PIN first: the owner is already inside AppLock.
+        stage = STAGE_NEW;
+        View removeBtn = findViewById(R.id.btn_remove_pin);
+        if (change && LockStore.hasPin(this)) {
+            removeBtn.setVisibility(View.VISIBLE);
+            removeBtn.setOnClickListener(v -> removePin());
+        }
         applyStage();
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean fpReady() {
+        try {
+            android.hardware.fingerprint.FingerprintManager fm =
+                    (android.hardware.fingerprint.FingerprintManager)
+                            getSystemService(Context.FINGERPRINT_SERVICE);
+            return fm != null && fm.isHardwareDetected() && fm.hasEnrolledFingerprints();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void removePin() {
+        int type = LockStore.getLockType(this);
+        if (type != LockStore.TYPE_FINGERPRINT) {
+            if (fpReady()) {
+                LockStore.setLockType(this, LockStore.TYPE_FINGERPRINT);
+            } else {
+                Toast.makeText(this, R.string.toast_fp_required, Toast.LENGTH_LONG).show();
+                finish();
+                return;
+            }
+        }
+        LockStore.clearPin(this);
+        Toast.makeText(this, R.string.setup_pin_removed, Toast.LENGTH_SHORT).show();
+        finish();
     }
 
     private void applyStage() {

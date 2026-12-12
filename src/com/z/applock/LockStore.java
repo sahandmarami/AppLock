@@ -48,6 +48,11 @@ public final class LockStore {
         e.apply();
     }
 
+    public static void clearPin(Context c) {
+        p(c).edit().remove("pin_hash").remove("pin_salt")
+                .putInt("fails", 0).putLong("lockout_until", 0L).apply();
+    }
+
     public static boolean checkPin(Context c, String pin) {
         SharedPreferences sp = p(c);
         String salt = sp.getString("pin_salt", null);

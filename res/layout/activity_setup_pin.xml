@@ -71,5 +71,15 @@
             android:text="@string/setup_cancel"
             android:textColor="@color/lock_sub" android:textSize="14sp"
             android:clickable="true" android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/btn_remove_pin"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:padding="8dp"
+            android:text="@string/setup_remove_pin"
+            android:textColor="@color/lock_error" android:textSize="14sp"
+            android:visibility="gone"
+            android:clickable="true" android:focusable="true"/>
     </LinearLayout>
 </FrameLayout>

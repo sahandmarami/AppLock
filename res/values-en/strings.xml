@@ -62,6 +62,8 @@
     <string name="setup_pin_mismatch">The two PINs do not match; try again</string>
     <string name="setup_pin_short">PIN must be at least 4 digits</string>
     <string name="setup_cancel">Cancel</string>
+    <string name="setup_remove_pin">Remove PIN</string>
+    <string name="setup_pin_removed">PIN removed</string>
 
     <string name="lock_locked_app">This app is locked</string>
     <string name="lock_enter_pin">Enter your numeric PIN</string>

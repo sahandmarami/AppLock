@@ -10,7 +10,7 @@ Bilingual with an **in-app language switch** (فارسی / English), automatic l
 
 از [Releases](https://github.com/sahandmarami/AppLock/releases/latest) فایل APK را دانلود و نصب کنید.
 
-> **به‌روزرسانی از v1.0.0:** نسخه‌ی 1.1.1 با همان کلید قبلی امضا شده و مستقیم روی نسخه‌ی قبل نصب می‌شود (نیازی به حذف نیست؛ قفل‌ها و رمز حفظ می‌شوند).
+> **به‌روزرسانی از v1.0.0:** نسخه‌ی 1.1.2 با همان کلید قبلی امضا شده و مستقیم روی نسخه‌ی قبل نصب می‌شود (نیازی به حذف نیست؛ قفل‌ها و رمز حفظ می‌شوند).
 
 ## 🚀 راه‌اندازی / Setup (نسخه 1.1.0)
 
@@ -51,7 +51,7 @@ Bilingual with an **in-app language switch** (فارسی / English), automatic l
 ```bash
 export ANDROID_HOME=/path/to/android-sdk
 export JAVA_HOME=/path/to/jdk-17
-./build.sh   # → AppLock-1.1.1.apk
+./build.sh   # → AppLock-1.1.2.apk
 ```
 
 ## 🏗️ معماری / Architecture
