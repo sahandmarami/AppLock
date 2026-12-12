@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#101218</color>
+    <color name="card">#1A1C26</color>
+    <color name="text">#E9EAF2</color>
+    <color name="text_sub">#9AA0B4</color>
+    <color name="chip">#232637</color>
+</resources>

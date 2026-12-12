@@ -1,0 +1,16 @@
+# build outputs
+build/
+*.apk
+!AppLock-1.0.0.apk
+out/
+
+# signing material must never be public
+keystore/
+*.keystore
+*.jks
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+local.properties

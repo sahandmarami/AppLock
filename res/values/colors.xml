@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#4F46E5</color>
+    <color name="primary_dark">#3730A3</color>
+    <color name="bg">#F4F5FB</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text">#1B1D28</color>
+    <color name="text_sub">#6B7183</color>
+    <color name="chip">#E9EBFA</color>
+    <color name="ok">#16A34A</color>
+    <color name="bad">#DC2626</color>
+
+    <!-- lock screen: always dark -->
+    <color name="lock_bg">#0B0C13</color>
+    <color name="lock_card">#151725</color>
+    <color name="lock_key">#1E2130</color>
+    <color name="lock_text">#EDEFF7</color>
+    <color name="lock_sub">#8F94A8</color>
+    <color name="lock_accent">#8B93FF</color>
+    <color name="lock_error">#FF5F6E</color>
+    <color name="lock_dot_off">#3A3D4F</color>
+    <color name="ic_launcher_background">#4F46E5</color>
+</resources>

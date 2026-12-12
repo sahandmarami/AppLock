@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lock_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/bg_card"
+        android:layout_margin="24dp"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/setup_title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/lock_text" android:textSize="16sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
+
+        <TextView
+            android:id="@+id/setup_error"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/lock_error" android:textSize="13sp"
+            android:visibility="gone"/>
+
+        <LinearLayout
+            android:id="@+id/dots_row"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="18dp">
+            <TextView android:id="@+id/dot0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+            <TextView android:id="@+id/dot1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+            <TextView android:id="@+id/dot2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+            <TextView android:id="@+id/dot3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+            <TextView android:id="@+id/dot4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+            <TextView android:id="@+id/dot5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="•" android:textSize="20sp" android:layout_marginStart="7dp" android:layout_marginEnd="7dp"/>
+        </LinearLayout>
+
+        <GridLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:layout_marginTop="20dp">
+            <TextView android:id="@+id/key1" style="@style/KeyButton" android:text="1"/>
+            <TextView android:id="@+id/key2" style="@style/KeyButton" android:text="2"/>
+            <TextView android:id="@+id/key3" style="@style/KeyButton" android:text="3"/>
+            <TextView android:id="@+id/key4" style="@style/KeyButton" android:text="4"/>
+            <TextView android:id="@+id/key5" style="@style/KeyButton" android:text="5"/>
+            <TextView android:id="@+id/key6" style="@style/KeyButton" android:text="6"/>
+            <TextView android:id="@+id/key7" style="@style/KeyButton" android:text="7"/>
+            <TextView android:id="@+id/key8" style="@style/KeyButton" android:text="8"/>
+            <TextView android:id="@+id/key9" style="@style/KeyButton" android:text="9"/>
+            <ImageButton android:id="@+id/key_del" style="@style/KeyImageButton"
+                android:src="@drawable/ic_backspace"
+                android:contentDescription="@string/setup_cancel"/>
+            <TextView android:id="@+id/key0" style="@style/KeyButton" android:text="0"/>
+            <ImageButton android:id="@+id/key_ok" style="@style/KeyImageButton"
+                android:src="@drawable/ic_check"
+                android:contentDescription="@string/ok"/>
+        </GridLayout>
+
+        <TextView
+            android:id="@+id/btn_cancel"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="8dp"
+            android:text="@string/setup_cancel"
+            android:textColor="@color/lock_sub" android:textSize="14sp"
+            android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</FrameLayout>
