@@ -90,4 +90,6 @@
     <string name="remove_confirm_msg">Remove the lock from this app permanently?</string>
     <string name="lock_removed_toast">Lock removed from this app</string>
     <string name="app_label_unknown">App</string>
+    <string name="guard_prompt">Enter the PIN to remove the app</string>
+    <string name="guard_passed">Verified — you can now uninstall the app</string>
 </resources>

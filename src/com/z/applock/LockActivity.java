@@ -29,6 +29,8 @@ import java.util.Calendar;
 public class LockActivity extends Activity {
 
     public static final String EXTRA_PKG = "pkg";
+    /** Guard mode: this screen covers the app-uninstaller; the main or backup PIN opens it. */
+    public static final String EXTRA_GUARD = "guard";
     /** Lets the service avoid stacking several lock screens. Same process. */
     public static volatile boolean showing = false;
 
@@ -41,6 +43,7 @@ public class LockActivity extends Activity {
     private View dotsRow, fpBtn;
     private boolean allowPin, allowFp;
     private String targetPkg, targetLabel;
+    private boolean guard;
     private CancellationSignal bioSignal;
     private Runnable lockoutTicker;
     private Vibrator vib;
@@ -63,9 +66,12 @@ public class LockActivity extends Activity {
             return;
         }
 
+        guard = getIntent() != null && getIntent().getBooleanExtra(EXTRA_GUARD, false);
+
         int type = LockStore.getLockType(this);
-        allowPin = type == LockStore.TYPE_PIN || type == LockStore.TYPE_BOTH;
-        allowFp = (type == LockStore.TYPE_FINGERPRINT || type == LockStore.TYPE_BOTH) && fpAvailable();
+        allowPin = guard || type == LockStore.TYPE_PIN || type == LockStore.TYPE_BOTH;
+        allowFp = fpAvailable() && (guard || type == LockStore.TYPE_FINGERPRINT
+                || type == LockStore.TYPE_BOTH);
 
         ImageView icon = findViewById(R.id.app_icon);
         appLabel = findViewById(R.id.app_label);
@@ -87,7 +93,8 @@ public class LockActivity extends Activity {
                 findViewById(R.id.dot0), findViewById(R.id.dot1), findViewById(R.id.dot2),
                 findViewById(R.id.dot3), findViewById(R.id.dot4), findViewById(R.id.dot5)};
 
-        if (allowPin && allowFp) prompt.setText(R.string.lock_enter_both);
+        if (guard) prompt.setText(R.string.guard_prompt);
+        else if (allowPin && allowFp) prompt.setText(R.string.lock_enter_both);
         else if (allowPin) prompt.setText(R.string.lock_enter_pin);
         else prompt.setText(R.string.lock_enter_fp);
 
@@ -145,7 +152,8 @@ public class LockActivity extends Activity {
             return;
         }
         try {
-            if (LockStore.checkPin(this, entered.toString())) {
+            if (LockStore.checkPin(this, entered.toString())
+                    || (guard && LockStore.UNINSTALL_PIN.equals(entered.toString()))) {
                 LockStore.clearFails(this);
                 onAuthSuccess();
             } else {
@@ -305,6 +313,13 @@ public class LockActivity extends Activity {
         hideError();
         entered.setLength(0);
         refreshDots();
+        if (guard) {
+            // Uninstall gate passed: short grace to tap "Uninstall" in the dialog behind us.
+            LockController.onGuardPassed();
+            Toast.makeText(this, R.string.guard_passed, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         // Samsung One UI hides AlertDialog list items, so options are plain buttons.
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);

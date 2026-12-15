@@ -14,8 +14,8 @@ BT="$ANDROID_HOME/build-tools/34.0.0"
 PLATFORM="$ANDROID_HOME/platforms/android-34/android.jar"
 KS_PASS="${KS_PASS:-applock2026}"
 KS="$PROJ/keystore/applock.keystore"
-VC=5
-VN=1.1.3
+VC=6
+VN=1.1.4
 
 export PATH="$JAVA_HOME/bin:$PATH"
 export JAVA_HOME

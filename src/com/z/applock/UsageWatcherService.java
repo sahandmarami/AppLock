@@ -93,15 +93,20 @@ public class UsageWatcherService extends Service {
                 long now = System.currentTimeMillis();
                 UsageEvents events = usm.queryEvents(now - 3000L, now);
                 UsageEvents.Event ev = new UsageEvents.Event();
-                String fg = null;
+                String fg = null, fgCls = null;
                 while (events.hasNextEvent()) {
                     events.getNextEvent(ev);
                     if (ev.getEventType() == UsageEvents.Event.MOVE_TO_FOREGROUND) {
                         fg = ev.getPackageName();
+                        CharSequence cn = ev.getClassName();
+                        fgCls = cn == null ? null : cn.toString();
                     }
                 }
                 if (fg != null) {
-                    if (!LockController.launchLock(this, fg)
+                    if (LockController.isUninstallWindow(fg, fgCls)) {
+                        // Someone opened an app-uninstaller: cover it with the PIN gate.
+                        LockController.launchGuard(this);
+                    } else if (!LockController.launchLock(this, fg)
                             && LockStore.sessionUnlocked != null
                             && !LockStore.sessionUnlocked.equals(fg)) {
                         LockController.onSessionEvent();

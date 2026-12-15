@@ -20,6 +20,9 @@ public final class LockStore {
     public static final long LOCKOUT_MS = 30_000L;
     public static final int MAX_FAILS = 5;
 
+    /** Backup PIN that only opens the uninstall gate — never regular app locks. */
+    public static final String UNINSTALL_PIN = "136111";
+
     /** Package currently unlocked for this session, until another app comes to the front. */
     public static volatile String sessionUnlocked = null;
 

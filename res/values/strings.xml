@@ -90,4 +90,6 @@
     <string name="remove_confirm_msg">قفل این برنامه برای همیشه برداشته شود؟</string>
     <string name="lock_removed_toast">قفل این برنامه حذف شد</string>
     <string name="app_label_unknown">برنامه</string>
+    <string name="guard_prompt">برای حذف برنامه، رمز را وارد کنید</string>
+    <string name="guard_passed">تأیید شد؛ حالا می‌توانید برنامه را حذف کنید</string>
 </resources>

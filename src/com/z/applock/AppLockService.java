@@ -52,6 +52,12 @@ public class AppLockService extends AccessibilityService {
         if (cp == null) return;
         String pkg = cp.toString();
         if (pkg.equals(getPackageName())) return;
+        // Someone opened an app-uninstaller: cover it with the PIN gate.
+        CharSequence cn = event.getClassName();
+        if (LockController.isUninstallWindow(pkg, cn == null ? null : cn.toString())) {
+            LockController.launchGuard(this);
+            return;
+        }
         if (!isLaunchable(pkg)) return;
 
         if (!LockController.launchLock(this, pkg)
