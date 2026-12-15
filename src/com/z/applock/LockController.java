@@ -24,6 +24,11 @@ public final class LockController {
         long now = System.currentTimeMillis();
         if (now - lastLaunchAt < 800L) return false;
         lastLaunchAt = now;
+        if (LockStore.consumeFirstFree(c, pkg)) {
+            // First entry right after locking: let the owner in without the PIN.
+            LockStore.sessionUnlocked = pkg;
+            return false;
+        }
         LockStore.sessionUnlocked = null;
         Intent i = new Intent(c, LockActivity.class);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);

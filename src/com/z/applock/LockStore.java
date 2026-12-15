@@ -109,10 +109,18 @@ public final class LockStore {
         SharedPreferences sp = p(c);
         Set<String> cur = sp.getStringSet("locked_apps", null);
         Set<String> next = new HashSet<>(cur == null ? new HashSet<String>() : cur);
+        Set<String> ff = sp.getStringSet("first_free", null);
+        Set<String> ffNext = new HashSet<>(ff == null ? new HashSet<String>() : ff);
         SharedPreferences.Editor e = sp.edit();
-        if (locked) next.add(pkg);
-        else next.remove(pkg);
+        if (locked) {
+            next.add(pkg);
+            ffNext.add(pkg); // the entry right after locking is PIN-free
+        } else {
+            next.remove(pkg);
+            ffNext.remove(pkg);
+        }
         e.putStringSet("locked_apps", next);
+        e.putStringSet("first_free", ffNext);
         if (!locked) e.remove("until_" + pkg);
         e.apply();
     }
@@ -121,12 +129,31 @@ public final class LockStore {
         SharedPreferences sp = p(c);
         Set<String> cur = sp.getStringSet("locked_apps", null);
         Set<String> next = new HashSet<>(cur == null ? new HashSet<String>() : cur);
+        Set<String> ff = sp.getStringSet("first_free", null);
+        Set<String> ffNext = new HashSet<>(ff == null ? new HashSet<String>() : ff);
         SharedPreferences.Editor e = sp.edit();
-        if (locked) next.addAll(pkgs);
-        else next.removeAll(pkgs);
+        if (locked) {
+            next.addAll(pkgs);
+            ffNext.addAll(pkgs);
+        } else {
+            next.removeAll(pkgs);
+            ffNext.removeAll(pkgs);
+        }
         e.putStringSet("locked_apps", next);
+        e.putStringSet("first_free", ffNext);
         if (!locked) for (String s : pkgs) e.remove("until_" + s);
         e.apply();
+    }
+
+    /** True exactly once per newly locked app: its first launch skips the PIN. */
+    public static boolean consumeFirstFree(Context c, String pkg) {
+        SharedPreferences sp = p(c);
+        Set<String> ff = sp.getStringSet("first_free", null);
+        if (ff == null || !ff.contains(pkg)) return false;
+        Set<String> next = new HashSet<>(ff);
+        next.remove(pkg);
+        sp.edit().putStringSet("first_free", next).apply();
+        return true;
     }
 
     public static Set<String> lockedSet(Context c) {
